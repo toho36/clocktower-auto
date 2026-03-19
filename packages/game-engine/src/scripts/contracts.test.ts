@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { createScriptDefinition, createRoleDefinition } from './contracts';
+import { createScriptDefinition, createRoleDefinition, RoleCategory } from './contracts';
 
 describe('createScriptDefinition', () => {
   it('requires roles and player counts', () => {
@@ -26,15 +26,27 @@ describe('createScriptDefinition', () => {
 });
 
 describe('createRoleDefinition', () => {
-  it('creates a role with alignment and timing', () => {
+  it('creates a role with alignment, category, and timing', () => {
     const role = createRoleDefinition({
       id: 'grandmother',
       name: 'Grandmother',
       alignment: 'good',
+      category: RoleCategory.TOWNSFOLK,
       timingWindows: [{ phase: 'first_night', priority: 40 }],
       actionSchema: null,
       passiveEffects: [],
+      ability: 'You learn a good player.',
     });
     expect(role.alignment).toBe('good');
+    expect(role.category).toBe('townsfolk');
+  });
+});
+
+describe('RoleCategory', () => {
+  it('has all four categories', () => {
+    expect(RoleCategory.TOWNSFOLK).toBe('townsfolk');
+    expect(RoleCategory.OUTSIDER).toBe('outsider');
+    expect(RoleCategory.MINION).toBe('minion');
+    expect(RoleCategory.DEMON).toBe('demon');
   });
 });

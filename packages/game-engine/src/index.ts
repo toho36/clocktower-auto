@@ -18,10 +18,71 @@ export type { ActionWindowState } from './actions/action-window';
 // Resolution
 export { resolveNight } from './resolution/resolve-night';
 
-// Scripts
-export { createScriptDefinition, createRoleDefinition } from './scripts/contracts';
-export type { ScriptDefinition, RoleDefinition } from './scripts/contracts';
-export { starterBmrScript, BMR_STARTER_ROLES } from './scripts/bmr/starter-script';
+// Scripts & Roles
+export { createScriptDefinition, createRoleDefinition, RoleCategory, emptyHandlerResult } from './scripts/contracts';
+export type {
+  ScriptDefinition,
+  RoleDefinition,
+  RoleCategoryValue,
+  TimingWindow,
+  ActionSchema,
+  RoleHandler,
+  RoleHandlerResult,
+  GameSnapshot,
+  SetupDistribution,
+  ScriptSetupConfig,
+} from './scripts/contracts';
+
+// BMR Script
+export {
+  BMR_ALL_ROLES,
+  BMR_TOWNSFOLK,
+  BMR_OUTSIDERS,
+  BMR_MINIONS,
+  BMR_DEMONS,
+  BMR_STARTER_ROLES,
+  bmrScript,
+  starterBmrScript,
+} from './scripts/bmr/roles';
+
+// Role Handlers
+export { registerRoleHandler, getRoleHandler, hasRoleHandler } from './scripts/bmr/handlers';
+
+// Setup
+export { setupGame, selectRoles, assignRoles, bmrSetupConfig, shuffle } from './setup/game-setup';
+
+// Voting
+export {
+  createNomination,
+  castVote,
+  resolveNomination,
+  resolveExecution,
+  canVote,
+  useDeadVote,
+} from './voting/voting';
+
+// Win Conditions
+export { checkWinCondition, resolveMastermindDay } from './win/win-condition';
+
+// Info Generation
+export {
+  generateFirstNightInfo,
+  generateMorningInfo,
+  generateRoleNotification,
+} from './info/info-generation';
+
+// Game State Manager
+export {
+  createGame,
+  addSeat,
+  startGame,
+  openNightWindows,
+  submitNightAction,
+  resolveNightPhase,
+  executePlayer,
+  advanceToNight,
+} from './state/game-state';
+export type { GameState } from './state/game-state';
 
 // Overrides
 export { recordOverride, appendOverride } from './overrides/override-log';

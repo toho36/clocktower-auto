@@ -4,7 +4,10 @@ import { nextPhase } from '../phases/phase-machine';
 import { openActionWindow, submitAction } from '../actions/action-window';
 import { resolveNight } from '../resolution/resolve-night';
 import { appendEvent, type EventLogEntry } from '../events/event-log';
-import { BMR_STARTER_ROLES } from '../scripts/bmr/starter-script';
+import { BMR_ALL_ROLES } from '../scripts/bmr/roles';
+import type { GameSnapshot } from '../scripts/contracts';
+// Ensure handlers are registered
+import '../scripts/bmr/handlers';
 
 export interface ScenarioResult {
   finalPhase: GamePhaseValue;
@@ -30,6 +33,24 @@ function runStarterNightLoop(): ScenarioResult {
   phase = nextPhase(phase);
   eventLog = appendEvent(eventLog, { type: 'phase_changed', phase });
 
+  const snapshot: GameSnapshot = {
+    seats: [
+      { id: 's1', playerId: 'p1', nickname: 'Alice', order: 0, alive: true, hasVote: true },
+      { id: 's2', playerId: 'p2', nickname: 'Bob', order: 1, alive: true, hasVote: true },
+      { id: 's3', playerId: 'p3', nickname: 'Charlie', order: 2, alive: true, hasVote: true },
+      { id: 's4', playerId: 'p4', nickname: 'Diana', order: 3, alive: true, hasVote: true },
+    ],
+    assignments: [
+      { seatId: 's1', roleId: 'sailor', alignment: 'good' },
+      { seatId: 's2', roleId: 'exorcist', alignment: 'good' },
+      { seatId: 's3', roleId: 'shabaloth', alignment: 'evil' },
+      { seatId: 's4', roleId: 'innkeeper', alignment: 'good' },
+    ],
+    activeEffects: [],
+    round: 1,
+    phase: 'first_night',
+  };
+
   // First Night: open windows and auto-submit
   const w1 = submitAction(
     openActionWindow({ seatId: 's1', roleId: 'sailor' }),
@@ -42,7 +63,8 @@ function runStarterNightLoop(): ScenarioResult {
 
   const resolution = resolveNight({
     windows: [w1, w2],
-    roles: BMR_STARTER_ROLES,
+    roles: BMR_ALL_ROLES,
+    snapshot,
   });
 
   for (const event of resolution.events) {

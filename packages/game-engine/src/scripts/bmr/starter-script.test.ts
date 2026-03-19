@@ -10,7 +10,7 @@ describe('starterBmrScript', () => {
     expect(hasEvil).toBe(true);
   });
 
-  it('is marked as BMR starter', () => {
-    expect(starterBmrScript.id).toBe('bmr-starter');
+  it('is marked as BMR', () => {
+    expect(starterBmrScript.id).toBe('bmr');
   });
 });

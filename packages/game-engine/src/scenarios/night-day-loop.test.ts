@@ -13,12 +13,12 @@ describe('night/day loop', () => {
     expect(result.events[0].type).toBe('phase_changed');
   });
 
-  it('resolves actions in priority order', () => {
+  it('resolves sailor before demon', () => {
     const result = runScenario('starter-night-loop');
-    const actionEvents = result.events.filter((e) => e.type === 'action_resolved');
-    expect(actionEvents.length).toBe(2);
-    // Sailor (priority 10) before Shabaloth (priority 30)
-    expect(actionEvents[0].payload.roleId).toBe('sailor');
-    expect(actionEvents[1].payload.roleId).toBe('shabaloth');
+    const sailorEvent = result.events.find((e) => e.type === 'sailor_chose');
+    const demonEvent = result.events.find((e) => e.type === 'demon_attacked');
+    expect(sailorEvent).toBeDefined();
+    expect(demonEvent).toBeDefined();
+    expect(sailorEvent!.sequence).toBeLessThan(demonEvent!.sequence);
   });
 });
